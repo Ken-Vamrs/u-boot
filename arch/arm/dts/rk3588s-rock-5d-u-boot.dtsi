@@ -1,0 +1,75 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright (c) 2024-2025 Radxa Computer (Shenzhen) Co., Ltd.
+ */
+
+#include "rk3588s-u-boot.dtsi"
+
+&sdhci {
+	bus-width = <8>;
+	no-sdio;
+	no-sd;
+	non-removable;
+	pinctrl-names = "default";
+	pinctrl-0 = <&emmc_bus8 &emmc_clk &emmc_cmd &emmc_data_strobe &emmc_rstnout>;
+	cap-mmc-highspeed;
+	mmc-hs200-1_8v;
+	status = "okay";
+};
+
+&rng {
+	bootph-all;
+	status = "okay";
+};
+
+&pcie2x1l2 {
+	bootph-all;
+	reg-names = "pcie-dbi", "pcie-apb", "config";
+	status = "okay";
+};
+
+&gpio0 {
+	bootph-all;
+};
+
+&gpio3 {
+	bootph-all;
+};
+
+&gpio4 {
+	bootph-all;
+};
+
+&usbhost3_0 {
+	bootph-all;
+};
+
+&usbhost_dwc3_0 {
+	bootph-all;
+};
+
+&combphy2_psu {
+	bootph-all;
+};
+
+&pipe_phy2_grf {
+	bootph-all;
+};
+
+&vcc5v0_otg {
+	bootph-all;
+};
+
+&vcc5v0_otg_en {
+	bootph-all;
+};
+
+&usbdrd3_0 {
+	bootph-all;
+};
+
+&usbdrd_dwc3_0 {
+	bootph-all;
+	phys = <&u2phy0_otg>, <&usbdp_phy0 PHY_TYPE_USB3>;
+	phy-names = "usb2-phy", "usb3-phy";
+};
