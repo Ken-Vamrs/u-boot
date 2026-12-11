@@ -99,3 +99,12 @@
 	};
 };
 
+&otp {
+	bootph-pre-ram;
+	status = "okay";
+};
+
+&rng {
+	bootph-pre-ram;
+	status = "okay";
+};
